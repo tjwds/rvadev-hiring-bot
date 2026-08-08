@@ -1,0 +1,7 @@
+Acme Analytics | Richmond, VA | FULL TIME | HYBRID (3 days/week in Scott's Addition) | $130,000 - $155,000 | https://acmeanalytics.example.com
+
+We're hiring a Senior Backend Engineer to work on our data ingestion platform. Mostly Go and Postgres, some Terraform. You'd own the pipeline that moves about 40M events a day, and work closely with two other backend engineers and a platform lead.
+
+Interview process: a 30 minute intro call with me, then a 90 minute technical conversation with two engineers (no whiteboard, we walk through a system you've built), then a final chat with the VP of Engineering. Usually wrapped up inside two weeks.
+
+Happy to answer questions here or by DM.

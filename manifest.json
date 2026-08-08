@@ -1,0 +1,37 @@
+{
+  "display_information": {
+    "name": "Hiring Format Bot",
+    "description": "Checks #hiring-looking job posts against the channel's requested format.",
+    "background_color": "#2c3e50",
+    "long_description": "Reads job listings posted in #hiring-looking and checks them against the channel's posting guidelines. A complete listing gets a star reaction. An incomplete one gets a threaded reply asking the poster to edit it, listing what's missing. Messages from people looking for work, and ordinary channel discussion, are left alone. Editing a post re-runs the check, so the reply updates as items are filled in and is removed once the listing is complete."
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Hiring Format Bot",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "channels:history",
+        "channels:read",
+        "chat:write",
+        "reactions:write"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "message.channels"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": false
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}

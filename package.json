@@ -1,0 +1,19 @@
+{
+  "name": "rvadev-hiring-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Slackbot that checks #hiring-looking job posts against the RVADev posting format",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node scripts/check-text.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.116.0",
+    "@slack/bolt": "^5.0.0",
+    "dotenv": "^17.4.2"
+  }
+}
