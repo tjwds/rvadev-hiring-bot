@@ -109,7 +109,7 @@ export async function reviewPosting(text, { logger = console } = {}) {
   let response;
   try {
     response = await anthropic().messages.create({
-      model: "claude-opus-5",
+      model: "claude-sonnet-5",
       max_tokens: 8192,
       output_config: {
         effort: "low",

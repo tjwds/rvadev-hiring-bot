@@ -119,8 +119,8 @@ no credentials and costs nothing to run.
 - `state.json` tracks what the bot has done to each message so an edit updates the existing
   reply instead of adding another one. Deleting it costs at most a duplicate reply on the next
   edit of a post the bot has already answered.
-- Model is `claude-opus-5` at `low` effort (`review.js`), which is plenty for this and keeps
-  the per-message cost near nothing.
+- Model is `claude-sonnet-5` at `low` effort (`review.js`), which is plenty for this and keeps
+  the per-message cost near nothing — about 0.8¢ a review, at ~2,000 input and ~100 output tokens.
 - Secrets live in `.env`, which is gitignored, as are `state.json` and `node_modules/`. Nothing
   the bot needs is stored in the repo.
 
