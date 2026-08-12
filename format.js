@@ -1,5 +1,5 @@
 export const RULES_URL =
-  "https://gist.github.com/jetheredge/02736d203c1c7c3e11ed86e7a1caa98d";
+  "https://gist.github.com/gaelenkash/aff645736ed4c5831e8a3ef7dbaa42a2";
 
 /**
  * How each missing-item code is worded in the channel. The model picks the
@@ -8,7 +8,8 @@ export const RULES_URL =
 const LABELS = {
   company_name: "The name of the company that's hiring",
   location: "The location of the job",
-  employment_type: "The employment type — FULL TIME, PART TIME, CONTRACT, etc.",
+  employment_type:
+    "The employment type — FULL TIME, PART TIME, PROJECT BASED, W-2, 1099, etc.",
   work_arrangement: "Whether the role is ONSITE, REMOTE, or hybrid",
   salary_range: "A salary range for the position",
   company_website: "A link to the company website",

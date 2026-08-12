@@ -1,7 +1,7 @@
 # rvadev-hiring-bot
 
 A Slackbot that reads job listings in the RVADev `#hiring-looking` channel and checks them
-against the channel's [posting format](https://gist.github.com/jetheredge/02736d203c1c7c3e11ed86e7a1caa98d).
+against the channel's [posting format](https://gist.github.com/gaelenkash/aff645736ed4c5831e8a3ef7dbaa42a2).
 
 - A job listing with everything → the bot reacts with ⭐.
 - A job listing that's missing something → the bot replies in a thread asking the poster to
@@ -81,10 +81,20 @@ range, company website, a description of the role, and a one-to-two-sentence sum
 interview process. `INTERNS` and `VISA` are never flagged, since the rules only ask for those
 keywords when they apply.
 
+Two of the channel's rules are left to people rather than the bot, and the system prompt names
+both as things not to flag:
+
+- **No LinkedIn or job board links.** Checking it means telling someone to take something out
+  rather than add something, which is a different kind of message than the one the bot posts.
+- **Who may submit a posting** (current employees and internal recruiters). Whether a poster
+  qualifies isn't something the message text reliably shows, and it isn't fixable by editing.
+  A third-party recruiter's post is still reviewed against the format like anyone else's.
+
 Two judgment calls worth knowing about, both in the system prompt in `review.js`:
 
 - **"Competitive" is not a salary range.** Vague pay language (`DOE`, `market rate`,
-  `negotiable`) counts as missing, since a real range is the point of that rule.
+  `negotiable`) counts as missing, since the rules ask for a good-faith range or wage on every
+  posting.
 - **The bot errs toward silence.** It's told to flag an item only when it's clearly absent,
   because publicly nagging someone over a fine post is worse than letting an incomplete one
   through. If any part of the review fails — API error, refusal, unparseable output — the bot
@@ -170,5 +180,5 @@ be judged differently twice. Both fail toward silence, which is the safe directi
 MIT — see [LICENSE](LICENSE).
 
 `rules.md` is the `#hiring-looking` posting guidelines, reproduced verbatim from the channel's
-[gist](https://gist.github.com/jetheredge/02736d203c1c7c3e11ed86e7a1caa98d). It is included as
+[gist](https://gist.github.com/gaelenkash/aff645736ed4c5831e8a3ef7dbaa42a2). It is included as
 reference material for the bot to read, and is not covered by the license above.

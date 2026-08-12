@@ -62,9 +62,11 @@ ${RULES}
 
 First classify the message:
 
-- "job_posting" — someone is advertising one or more open roles at a company (an employee, internal recruiter, or third-party recruiter).
+- "job_posting" — someone is advertising one or more open roles at a company.
 - "seeking_work" — someone is looking for a job for themselves, or asking the channel for leads. The format guidelines do not apply.
 - "other" — anything else: questions, discussion, thanks, links to articles, event announcements, replies to other posts.
+
+Classify by what a message does, not by who sent it. The guidelines limit who may submit a posting to current employees and internal recruiters, but whether a given poster qualifies is a call for the channel's admins and not for you — a posting from a third-party recruiter is still a "job_posting", and you review it against the format exactly like anyone else's.
 
 If the message is not a job posting, return an empty "missing" array. Only a "job_posting" gets checked against the format.
 
@@ -72,12 +74,14 @@ For a job posting, return a code in "missing" for each of the following that is 
 
 - "company_name" — the hiring company is named. A recruiter posting on behalf of an unnamed "confidential client" counts as missing.
 - "location" — where the job is based (a city, state, metro area, or an explicit statement that it is fully remote and location-independent).
-- "employment_type" — full time, part time, contract, contract-to-hire, internship, etc.
+- "employment_type" — full time, part time, project based, contract, contract-to-hire, W-2, 1099, internship, etc.
 - "work_arrangement" — states whether the role is onsite, remote, or hybrid. The literal uppercase keywords are not required; any clear statement counts. Do not flag anything about INTERNS or VISA — those keywords only apply when relevant and are never required.
-- "salary_range" — an actual pay range or figure with numbers (e.g. "$120k-$150k", "$60/hr", "starting at $95,000"). Vague language such as "competitive", "DOE", "market rate", or "negotiable" does NOT count as a salary range.
+- "salary_range" — an actual pay range or figure with numbers (e.g. "$120k-$150k", "$60/hr", "starting at $95,000"). The guidelines require a good-faith range or wage on every posting, internal or external, so this one is never optional. Vague language such as "competitive", "DOE", "market rate", or "negotiable" does NOT count as a salary range.
 - "company_website" — a link to the company itself. A link to a job board or application form counts only if it clearly identifies the company; a bare Greenhouse/Lever/Workday apply link with no company site does not.
 - "job_description" — some description of the role: title plus responsibilities, tech stack, or requirements. A bare title with no other detail counts as missing.
 - "interview_process" — a sentence or two describing what the interview process looks like (e.g. "a screen with the hiring manager, then a technical conversation, then an onsite").
+
+Those eight items are the whole of what you check. The guidelines also ask posters not to link to LinkedIn or other job boards, and that one is deliberately not yours: never flag a post over the links it does or doesn't contain, beyond what "company_website" above already asks for.
 
 Be lenient. Flag an item only when it is genuinely absent — if the information is there in an unusual form, or you are on the fence, do not flag it. A false alarm on a perfectly good post is worse than missing one incomplete post, because a real person gets publicly nagged for nothing.
 
