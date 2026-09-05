@@ -11,6 +11,36 @@ against the channel's [posting format](https://gist.github.com/gaelenkash/aff645
 When a post is edited the bot re-reviews it: the reply is updated as items get filled in, and
 once the listing is complete the reply is deleted and replaced with the ⭐.
 
+## Warn, then flag for removal
+
+For posts made on or after `WARN_DELETE_SINCE` (default `2026-09-01`), the thread reply is a
+warning: on top of listing what's missing, it asks the poster to update the post or it will be
+removed. A timer sweeps every `WARN_DELETE_SWEEP_MINUTES` (default 60) — and once at startup —
+and, `WARN_DELETE_GRACE_DAYS` (default 2) after the first warning, posts a removal notice on any
+warned post that is still incomplete: a heads-up that it's going to be removed, inviting the
+poster to repost with the guidelines filled out.
+
+**The bot does not delete the post — a human admin does that manually.** The bot only removes
+its own messages, exactly as before; deciding a member's post should come down stays with a
+person. Both the warning and the removal notice are fixed strings written in `format.js` (the
+same file that owns every other word the bot says); neither names a date, since the bot doesn't
+control when the admin acts.
+
+The removal clock starts at the first warning, so editing a post without actually fixing it
+doesn't push it back. Fixing it (the review comes back complete, or the post stops being a job
+posting) clears the warning through the normal edit path — the bot deletes its own warning and
+removal notice — and the sweep leaves it alone. An edit the review path couldn't evaluate —
+over the size cap, out of review budget, rate limited, or a failed review — is marked unreviewed
+and also stays the sweep's hand, since that edit might be the fix and the bot can't tell; the
+clock keeps running, so a later review that reconfirms the post is still incomplete flags it on
+the original schedule. The notice is posted once and not repeated. Posts made before the cutoff
+keep the old gentler reply and are never flagged, so turning this on doesn't retroactively sweep
+the channel's history.
+
+The sweep makes no Claude calls — it acts only on what the edit path already recorded — so it
+adds no cost. It posts through the same `actions.postReply` as every other reply, so `DRY_RUN`
+logs the removal notice instead of posting it.
+
 ## Setup
 
 ### 1. Create the Slack app
@@ -165,6 +195,12 @@ post is escaped so it can't break out of its own delimiters.
 in channels it has been invited to. `chat.delete` on a bot token cannot touch anyone else's
 messages. Rotate it in Slack under **OAuth & Permissions**; the Anthropic key is rotated in the
 Console. Neither is in the repo — see the `.gitignore`.
+
+The warn-then-flag lifecycle (above) deliberately keeps that blast radius unchanged: the bot
+warns, and then posts a removal notice, but it never deletes a member's post — a human admin
+does that by hand. Removing a member's message would need an admin user token with `chat:write`,
+which widens this blast radius to "any message in the channel"; keeping the deletion decision
+with a person avoids granting the bot that reach at all.
 
 **⭐ means well-formatted, not vetted.** The bot checks that a listing has the required fields;
 it has no idea whether the company or the role is real. Worth saying out loud in-channel if the

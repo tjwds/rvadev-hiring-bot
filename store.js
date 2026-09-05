@@ -69,6 +69,18 @@ export function remove(channel, ts) {
   persist();
 }
 
+/**
+ * Every tracked message with its channel/ts split back out of the key, so a
+ * periodic sweep can find posts that are due for deletion. Returns a snapshot;
+ * callers must not assume an entry still exists by the time they act on it.
+ */
+export function entries() {
+  return Object.entries(state).map(([key, value]) => {
+    const sep = key.indexOf(":");
+    return { channel: key.slice(0, sep), ts: key.slice(sep + 1), ...value };
+  });
+}
+
 /** For tests and diagnostics. */
 export function size() {
   return Object.keys(state).length;

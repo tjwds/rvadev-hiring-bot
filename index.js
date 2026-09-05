@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { App, LogLevel } from "@slack/bolt";
 
-import { handleEvent } from "./handlers.js";
+import { handleEvent, sweepPosts } from "./handlers.js";
 
 const STAR = "star";
 
@@ -12,6 +12,10 @@ const {
   SLACK_CHANNEL_NAME = "hiring-looking",
   LOG_LEVEL = "info",
 } = process.env;
+
+// How often to look for warned posts whose grace period has run out, so the bot
+// can post the removal notice (a human admin does the actual deletion).
+const SWEEP_MS = (Number(process.env.WARN_DELETE_SWEEP_MINUTES) || 60) * 60 * 1000;
 
 const DRY_RUN = String(process.env.DRY_RUN).toLowerCase() === "true";
 
@@ -135,6 +139,18 @@ const start = async () => {
       channelId,
     });
   });
+
+  // The removal notice happens on a clock, not a Slack event: sweep at startup
+  // (to catch posts that came due while the bot was down) and then on an interval.
+  const sweep = () =>
+    sweepPosts({
+      actions: makeActions(app.client, app.logger),
+      logger: app.logger,
+      channelId,
+    }).catch((error) => app.logger.error("Sweep failed:", error));
+
+  await sweep();
+  setInterval(sweep, SWEEP_MS).unref();
 
   await app.start();
   console.log(

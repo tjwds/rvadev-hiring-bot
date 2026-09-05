@@ -33,8 +33,14 @@ export function labelFor(code) {
  * makes the bot say nothing rather than something strange. review.js already
  * filters the codes; this is the last gate before text reaches the channel, and
  * it does not depend on that one holding.
+ *
+ * When `deletionWarning` is set, the reply also asks the poster to update it or
+ * the post will be removed — the warning half of the warn-then-remove lifecycle.
+ * The wording is fixed here, never the model's, and names no date: the removal
+ * is carried out by a human admin on the bot's prompting, so the bot doesn't
+ * promise a clock it doesn't itself control.
  */
-export function formatMissingReply(missing) {
+export function formatMissingReply(missing, { deletionWarning = false } = {}) {
   const bullets = (Array.isArray(missing) ? missing : [])
     .map(labelFor)
     .filter(Boolean)
@@ -42,10 +48,33 @@ export function formatMissingReply(missing) {
 
   if (bullets.length === 0) return null;
 
-  return [
+  const lines = [
     `Hi! This is a robot we set up to make sure that job listings are posted in our requested format — see the rules <${RULES_URL}|here>.`,
     "",
     "When you get a chance, will you edit your message to include the following:",
     ...bullets,
+  ];
+
+  if (deletionWarning) {
+    lines.push(
+      "",
+      "Just a reminder — please update your post with the above, or it will be removed.",
+    );
+  }
+
+  return lines.join("\n");
+}
+
+/**
+ * The follow-up the bot posts once a warned post's grace period has lapsed and
+ * the post is still incomplete. The bot does not delete anything itself — that
+ * is left to a human admin — so this reads as a heads-up and invites the poster
+ * to try again. Fixed wording, owned here, never the model's.
+ */
+export function formatRemovalNotice() {
+  return [
+    "This post is still missing the requested details, so it's going to be removed.",
+    "",
+    `Please feel free to repost it with the job posting guidelines filled out — see the rules <${RULES_URL}|here>.`,
   ].join("\n");
 }
